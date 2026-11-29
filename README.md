@@ -131,7 +131,7 @@ The report [`dashboard/USA_Regional_Sales_Report.pbix`](dashboard/USA_Regional_S
 ### 1. Executive Overview & Trends
 ![Executive Overview & Trends](images/dashboard/01_executive_overview.png)
 
-KPI cards (Revenue, Profit, Margin, Orders, Revenue per Order), monthly revenue and profit trends, the order-value distribution and unit price vs. profit margin.
+KPI cards (Revenue, Profit, Margin, Orders, Revenue per Order), monthly revenue and profit trends, the order-value distribution (one bar per value range, each transaction counted once) and unit price vs. profit margin.
 
 ### 2. Product & Channel Performance
 ![Product & Channel Performance](images/dashboard/02_product_channel_performance.png)
