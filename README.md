@@ -1,240 +1,170 @@
-# USA Regional Sales Analysis
+# 📊 USA Regional Sales Analysis
 
-## Project Overview
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Wrangling-150458?logo=pandas&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?logo=powerbi&logoColor=black)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-This project presents an end-to-end analysis of regional sales data, starting from data ingestion and profiling to data cleaning, feature engineering, exploratory data analysis, business insights, and interactive Power BI reporting.
+An end-to-end data analytics project on **Acme Co.'s USA sales (Jan 2014 – Feb 2018)**: from raw multi-sheet Excel data through cleaning, feature engineering and exploratory analysis in Python, to an interactive three-page **Power BI** dashboard.
 
-The objective is to analyse sales performance across products, channels, customers, states, and regions, identify important trends and patterns, and transform the analysis into an interactive business dashboard.
-
----
-
-## Project Objective
-
-The main objective of this project is to understand historical sales performance and identify patterns related to:
-
-* Sales trends and seasonality
-* Product performance
-* Channel performance
-* Regional and state-level performance
-* Customer revenue and profitability
-* Order value distribution
-* Relationships between financial variables
-
-The analysis is designed to move from raw data to actionable business insights through Python-based analysis and Power BI visualization.
+> **Goal:** identify the key revenue and profit drivers across products, channels, customers, states and regions, uncover seasonal patterns and outliers, and turn them into actionable business recommendations.
 
 ---
 
-## Project Workflow
+## 📌 Key Numbers at a Glance
 
-```text
-Data Ingestion
-      ↓
-Data Profiling
-      ↓
-Data Cleaning & Wrangling
-      ↓
-Feature Engineering
-      ↓
-Exploratory Data Analysis
-      ↓
-Business Insights
-      ↓
-Power BI Dashboard
-```
+| Metric | Value |
+|---|---|
+| Total Revenue | **$1.24 B** |
+| Total Profit | **$461.8 M** |
+| Overall Profit Margin | **37.4 %** |
+| Unique Orders | **10,684** (64,104 order lines) |
+| Customers / Products / States | 175 / 30 / 47 |
+| Period | Jan 2014 – Feb 2018 |
 
 ---
 
-## Data Analysis
-
-The project follows a structured data analytics workflow.
-
-### 1. Data Ingestion
-
-The sales data was loaded from multiple related tables containing information about:
-
-* Sales Orders
-* Customers
-* Products
-* Regions
-* State-Region mapping
-* Budgets
-
-### 2. Data Profiling
-
-Initial profiling was performed to understand:
-
-* Dataset dimensions
-* Column structure
-* Data types
-* Available variables
-* Data quality
-* Relationships between different tables
-
-### 3. Data Cleaning & Wrangling
-
-The data preparation process included:
-
-* Setting appropriate headers
-* Merging related tables
-* Removing redundant columns
-* Standardizing column names
-* Selecting relevant analytical fields
-* Renaming columns for clarity
-* Preparing the dataset for analysis
-
-### 4. Feature Engineering
-
-Additional analytical features were created, including:
-
-* Profit
-* Profit Margin %
-* Month-related fields
-* Geographic attributes
-* Other analysis-ready variables
-
-### 5. Exploratory Data Analysis
-
-The EDA focused on understanding:
-
-* Monthly sales trends
-* Seasonality
-* Product revenue
-* Product profitability
-* Sales by channel
-* State and regional performance
-* Customer performance
-* Average Order Value distribution
-* Revenue and profit relationships
-* Outliers and important patterns
-
----
-
-## Key Insights
-
-The analysis identified several important patterns.
-
-### Sales Trends
-
-Sales showed recurring seasonal patterns, with stronger performance during parts of the year and lower performance during certain months.
-
-### Product Performance
-
-A small group of products contributes a significant share of overall revenue, while lower-performing products form a separate group requiring further evaluation.
-
-### Channel Performance
-
-Wholesale represents the largest share of sales, followed by Distributor and Export channels.
-
-### Geographic Performance
-
-Sales performance varies considerably across U.S. states and regions, with some states contributing substantially more revenue than others.
-
-### Customer Performance
-
-Revenue is concentrated among a group of high-value customers, while the bottom customer segment contributes considerably less revenue.
-
-### Financial Relationships
-
-The analysis also examined relationships between quantity, unit price, revenue, cost, and profit using correlation analysis.
-
----
-
-## Power BI Dashboard
-
-The Python analysis was transformed into an interactive Power BI sales report containing three dashboard pages.
-
-### 1. Executive Overview & Trends
-
-This dashboard provides an overall view of sales performance through:
-
-* Revenue
-* Profit
-* Profit Margin
-* Orders
-* Revenue per Order
-* Monthly Revenue Trends
-* Monthly Profit Trends
-* Unit Price vs Profit Margin
-* Order Value Distribution
-
-### 2. Product & Channel Performance
-
-This dashboard focuses on:
-
-* Product Revenue
-* Product Profitability
-* Product Profit Margin
-* Revenue by Channel
-* Profit by Channel
-* Channel Profit Margin
-
-### 3. Geographic & Customer Insights
-
-This dashboard focuses on:
-
-* Top States by Revenue
-* Top Customers
-* Revenue by Region
-* Profit Margin by Region
-* Bottom Customers
-* Bottom States
-* Geographic Profit Analysis
-
-Interactive filters are provided for dimensions such as channel, region, month, and year.
-
----
-
-## Tools & Technologies
-
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
-* Jupyter Notebook
-* Power BI
-
----
-
-## Repository Structure
+## 🗂️ Repository Structure
 
 ```text
 USA_REGIONAL_ANALYSIS/
 │
-├── README.md
+├── EDA_Regional_Sales_Analysis.ipynb   # Full Python analysis (ingestion → EDA → insights)
+├── data/
+│   └── Sales_data_EDA_Exported.csv     # Cleaned, analysis-ready dataset (output of the notebook)
+├── dashboard/
+│   └── USA_Regional_Sales_Report.pbix  # Interactive Power BI report (3 pages)
+├── images/                             # Charts exported from the notebook
 ├── requirements.txt
-│
-├── EDA_Regional_Sales_Analysis.ipynb
-├── USA_Regional_Sales_Report.pbix
-└── Sales_data_EDA_Exported.csv
+├── LICENSE
+└── README.md
 ```
 
 ---
 
-## Files Description
+## 🔄 Project Workflow
 
-### `EDA_Regional_Sales_Analysis.ipynb`
+```text
+Data Ingestion → Data Profiling → Cleaning & Wrangling → Feature Engineering
+        → Exploratory Data Analysis → Business Insights → Power BI Dashboard
+```
 
-Complete Python-based analysis containing data ingestion, profiling, cleaning and wrangling, feature engineering, exploratory data analysis, visualizations, insights, and recommendations.
-
-### `Sales_data_EDA_Exported.csv`
-
-Processed dataset generated during the analysis and used as an analysis-ready data file.
-
-### `USA_Regional_Sales_Report.pbix`
-
-Interactive Power BI report containing three dashboard pages for executive, product/channel, geographic, and customer-level analysis.
-
-### `requirements.txt`
-
-Contains the Python libraries required for the analysis.
+1. **Data Ingestion** – Loaded six related sheets from the source workbook: Sales Orders, Customers, Products, Regions, State-Region mapping and 2017 Budgets.
+2. **Data Profiling** – Checked shapes, column structure, data types, missing values, duplicates and table relationships.
+3. **Cleaning & Wrangling** – Fixed headers, merged tables, dropped redundant columns, standardised and renamed columns, and kept budgets only for 2017 orders.
+4. **Feature Engineering** – Created `total_cost`, `profit`, `profit_margin_pct`, month fields (`order_month`, `order_month_name`, `order_month_num`) and geographic attributes (state name, US region, lat/lon).
+5. **Exploratory Data Analysis** – 15 analyses covering time series, univariate, bivariate and multivariate views (see below).
+6. **Power BI** – The cleaned dataset powers a three-page interactive report.
 
 ---
 
-## Project Outcome
+## 📈 Exploratory Analysis Highlights
 
-The project demonstrates an end-to-end data analytics workflow:
+### Monthly revenue trend
+![Monthly revenue trend](images/01_monthly_revenue_trend.png)
 
-**Raw Data → Data Preparation → Exploratory Analysis → Business Insights → Interactive Power BI Dashboard**
+Monthly revenue mostly stays in the **$23M–$26M** band, with a noticeable dip in early 2017 that is worth investigating.
 
-The final outcome combines Python-based data analysis with Power BI reporting to transform sales data into an interactive business intelligence solution.
+### Sales by channel & revenue by region
+<p float="left">
+  <img src="images/05_sales_by_channel.png" width="38%" />
+  <img src="images/09_revenue_by_region.png" width="60%" />
+</p>
+
+- **Wholesale** brings in **54 %** of revenue, **Distributor ~31 %** and **Export ~15 %**.
+- **West** leads (~$372M), followed by **South** (~$335M) and **Midwest** (~$320M); **Northeast** trails (~$208M).
+
+### Top products by revenue
+![Top products](images/03_top_products_revenue.png)
+
+**Products 26 and 25** stand out at ~$118M and ~$110M, well ahead of the rest of the top 10.
+
+### Top states by revenue
+![Top states](images/12_top_states_revenue.png)
+
+**California** leads with ~$230M — more than twice the next state — followed by Illinois, Florida and Texas.
+
+### Customers: top vs. bottom
+![Top and bottom customers](images/10_top_bottom_customers.png)
+
+### Order value distribution & correlations
+<p float="left">
+  <img src="images/06_order_value_distribution.png" width="62%" />
+  <img src="images/15_correlation_heatmap.png" width="36%" />
+</p>
+
+- Order values are **right-skewed**: most orders fall between $20K and $120K, with a long tail of large orders.
+- **Unit price** is the main driver of revenue (r ≈ 0.91) and profit (r ≈ 0.79).
+
+More charts (seasonality, margins by channel, unit-price spread, customer segmentation) are in the [`images/`](images) folder and the notebook.
+
+---
+
+## 💡 Key Insights
+
+- **Channel concentration:** over half of revenue depends on Wholesale; Export is the smallest channel but has the highest average margin (~37.9 %).
+- **Uniform profitability:** average margins differ by less than 1 percentage point across channels (37.1 %–37.9 %) and sit mostly between 18 % and 60 % with no strong link to unit price.
+- **Product concentration:** two products (26 & 25) clearly lead revenue; a group of bottom performers clusters at $52M–$57M.
+- **Geographic concentration:** California alone generates ~$230M; the Northeast is the weakest region.
+- **Customer concentration:** the top 10 customers each contribute ~$10M–$12.5M, while bottom customers contribute far less.
+
+## ✅ Recommendations
+
+1. **Outlier strategy** – Treat bulk-order and promotional transactions separately when calculating averages.
+2. **Margin uplift** – Apply pricing levers from top products to mid/low-tier products; reduce costs on underperformers.
+3. **Export growth** – Invest in targeted overseas marketing and distributor partnerships to reduce reliance on Wholesale.
+4. **Seasonal planning** – Plan promotions and inventory around monthly troughs and peaks, and investigate the early-2017 dip.
+5. **Regional focus** – Grow order volume in mid-tier states and the Northeast.
+
+---
+
+## 📊 Power BI Dashboard
+
+The report [`dashboard/USA_Regional_Sales_Report.pbix`](dashboard/USA_Regional_Sales_Report.pbix) has three pages with slicers for **channel, region, month and year**:
+
+| Page | What it shows |
+|---|---|
+| **1. Executive Overview & Trends** | KPI cards (Revenue, Profit, Margin, Orders, Revenue per Order), monthly revenue & profit trends, unit price vs. margin, order-value distribution |
+| **2. Product & Channel Performance** | Product revenue, profit and margin; revenue, profit and margin by channel |
+| **3. Geographic & Customer Insights** | Top/bottom states, top/bottom customers, revenue and margin by region, geographic profit map |
+
+> To view it, download the `.pbix` file and open it in [Power BI Desktop](https://powerbi.microsoft.com/desktop/) (free, Windows).
+
+---
+
+## 🚀 How to Run
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/dipesh-yadav-ds/USA_REGIONAL_ANALYSIS.git
+cd USA_REGIONAL_ANALYSIS
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Open the notebook
+jupyter notebook EDA_Regional_Sales_Analysis.ipynb
+```
+
+**About the data:** the notebook reads the original workbook `Regional Sales Summary.xlsx`, which is not included in this repository. To re-run it from scratch, place the workbook at `data/raw/Regional Sales Summary.xlsx` (or run it in Google Colab with the original Drive path). The cleaned output, [`data/Sales_data_EDA_Exported.csv`](data/Sales_data_EDA_Exported.csv), is included so you can explore the results or rebuild the dashboard without the raw file.
+
+---
+
+## 🛠️ Tools & Technologies
+
+- **Python** – Pandas, NumPy, Matplotlib, Seaborn, Plotly
+- **Jupyter Notebook / Google Colab**
+- **Power BI Desktop**
+
+---
+
+## 👤 Author
+
+**Dipesh Yadav** – BSc (Hons) Data Science, Department of Computer and Computational Sciences, Nalanda University Centre, Neemrana
+
+If you found this project useful, consider giving it a ⭐!
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
