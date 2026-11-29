@@ -10,6 +10,8 @@ An end-to-end data analytics project on **Acme Co.'s USA sales (Jan 2014 – Feb
 
 > **Goal:** identify the key revenue and profit drivers across products, channels, customers, states and regions, uncover seasonal patterns and outliers, and turn them into actionable business recommendations.
 
+![Power BI dashboard preview](images/dashboard/01_executive_overview.png)
+
 ---
 
 ## 📌 Key Numbers at a Glance
@@ -19,7 +21,7 @@ An end-to-end data analytics project on **Acme Co.'s USA sales (Jan 2014 – Feb
 | Total Revenue | **$1.24 B** |
 | Total Profit | **$461.8 M** |
 | Overall Profit Margin | **37.4 %** |
-| Unique Orders | **10,684** (64,104 order lines) |
+| Orders (transactions) | **64,104** |
 | Customers / Products / States | 175 / 30 / 47 |
 | Period | Jan 2014 – Feb 2018 |
 
@@ -35,7 +37,7 @@ USA_REGIONAL_ANALYSIS/
 │   └── Sales_data_EDA_Exported.csv     # Cleaned, analysis-ready dataset (output of the notebook)
 ├── dashboard/
 │   └── USA_Regional_Sales_Report.pbix  # Interactive Power BI report (3 pages)
-├── images/                             # Charts exported from the notebook
+├── images/                             # Notebook charts + dashboard/ screenshots
 ├── requirements.txt
 ├── LICENSE
 └── README.md
@@ -94,7 +96,7 @@ Monthly revenue mostly stays in the **$23M–$26M** band, with a noticeable dip 
   <img src="images/15_correlation_heatmap.png" width="36%" />
 </p>
 
-- Order values are **right-skewed**: most orders fall between $20K and $120K, with a long tail of large orders.
+- Order values are **right-skewed**: most orders are mid-sized, with a long tail of a few very large orders.
 - **Unit price** is the main driver of revenue (r ≈ 0.91) and profit (r ≈ 0.79).
 
 More charts (seasonality, margins by channel, unit-price spread, customer segmentation) are in the [`images/`](images) folder and the notebook.
@@ -121,15 +123,24 @@ More charts (seasonality, margins by channel, unit-price spread, customer segmen
 
 ## 📊 Power BI Dashboard
 
-The report [`dashboard/USA_Regional_Sales_Report.pbix`](dashboard/USA_Regional_Sales_Report.pbix) has three pages with slicers for **channel, region, month and year**:
+The report [`dashboard/USA_Regional_Sales_Report.pbix`](dashboard/USA_Regional_Sales_Report.pbix) has three pages with page navigation, bookmarks (Top 5 / Bottom 5) and slicers for **channel, region, month and year**.
 
-| Page | What it shows |
-|---|---|
-| **1. Executive Overview & Trends** | KPI cards (Revenue, Profit, Margin, Orders, Revenue per Order), monthly revenue & profit trends, unit price vs. margin, order-value distribution |
-| **2. Product & Channel Performance** | Product revenue, profit and margin; revenue, profit and margin by channel |
-| **3. Geographic & Customer Insights** | Top/bottom states, top/bottom customers, revenue and margin by region, geographic profit map |
+### 1. Executive Overview & Trends
+![Executive Overview & Trends](images/dashboard/01_executive_overview.png)
 
-> To view it, download the `.pbix` file and open it in [Power BI Desktop](https://powerbi.microsoft.com/desktop/) (free, Windows).
+KPI cards (Revenue, Profit, Margin, Orders, Revenue per Order), monthly revenue and profit trends, the order-value distribution and unit price vs. profit margin.
+
+### 2. Product & Channel Performance
+![Product & Channel Performance](images/dashboard/02_product_channel_performance.png)
+
+Best-selling and highest-margin products, revenue vs. margin positioning, and revenue, profit and margin by channel. *(Screenshot shows the report filtered to 2014.)*
+
+### 3. Geographic & Customer Insights
+![Geographic & Customer Insights](images/dashboard/03_geographic_customer_insights.png)
+
+Top/bottom 5 customers and states (switchable with bookmarks), revenue and margin by region, and a profit-by-state map.
+
+> To explore it interactively, download the `.pbix` file and open it in [Power BI Desktop](https://powerbi.microsoft.com/desktop/) (free, Windows).
 
 ---
 
