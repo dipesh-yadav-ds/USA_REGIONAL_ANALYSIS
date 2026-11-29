@@ -57,7 +57,7 @@ Data Ingestion → Data Profiling → Cleaning & Wrangling → Feature Engineeri
 2. **Data Profiling** – Checked shapes, column structure, data types, missing values, duplicates and table relationships.
 3. **Cleaning & Wrangling** – Fixed headers, merged tables, dropped redundant columns, standardised and renamed columns, and kept budgets only for 2017 orders.
 4. **Feature Engineering** – Created `total_cost`, `profit`, `profit_margin_pct`, month fields (`order_month`, `order_month_name`, `order_month_num`) and geographic attributes (state name, US region, lat/lon).
-5. **Exploratory Data Analysis** – 15 analyses covering time series, univariate, bivariate and multivariate views (see below).
+5. **Exploratory Data Analysis** – 16 analyses covering time series, univariate, bivariate and multivariate views (see below).
 6. **Power BI** – The cleaned dataset powers a three-page interactive report.
 
 ---
@@ -102,6 +102,11 @@ Monthly revenue stays in a narrow **$23M–$26.5M** band with mild seasonality: 
 - Order values are **right-skewed**: the median transaction is ~$14K, three quarters are below ~$27K, and a long tail reaches ~$79K.
 - **Unit price** is the main driver of revenue (r ≈ 0.91) and profit (r ≈ 0.79).
 
+### 2017 budget vs actual
+![2017 budget vs actual](images/17_budget_vs_actual_2017.png)
+
+Actual 2017 revenue (~$293.8M) is about **4.7x** the 2017 budget (~$62.7M), and every product sits between ~3.4x and ~6.3x. A gap this large and uniform suggests the budgets were set on a different basis, so the useful view is **relative**: Products 29, 6, 19 and 22 did best against budget, and Products 23, 30, 27 and 1 did worst.
+
 More charts (seasonality, margins by channel, unit-price spread, customer segmentation) are in the [`images/`](images) folder and the notebook.
 
 ---
@@ -113,6 +118,7 @@ More charts (seasonality, margins by channel, unit-price spread, customer segmen
 - **Product concentration:** two products (26 & 25) clearly lead revenue at ~$110M+ each, while the rest of the top 10 earn ~$52M–$78M.
 - **Geographic concentration:** California alone generates ~$229M (18.5 % of revenue); the Northeast is the weakest region (16.9 %).
 - **Customer concentration:** the top 10 customers each contribute ~$10M–$12.6M, about 2–3 times the bottom 10 (~$4M–$5M).
+- **Budget vs actual (2017):** every product's revenue is ~3.4x–6.3x its budget, so the budgets need checking before they are used as targets; Products 23, 30, 27 and 1 performed weakest relative to budget.
 
 ## ✅ Recommendations
 
@@ -121,6 +127,7 @@ More charts (seasonality, margins by channel, unit-price spread, customer segmen
 3. **Export growth** – Invest in targeted overseas marketing and distributor partnerships to reduce reliance on Wholesale.
 4. **Seasonal planning** – Plan promotions and inventory around the February dip and the May and August peaks, and investigate the February 2017 low.
 5. **Regional focus** – Grow order volume in mid-tier states and the Northeast.
+6. **Budget process** – Confirm how the 2017 budgets were built, then review the products that performed weakest against budget (Products 23, 30, 27 and 1).
 
 ---
 
@@ -165,7 +172,7 @@ jupyter notebook EDA_Regional_Sales_Analysis.ipynb
 
 ### 📝 Data notes
 - **Each row is one transaction.** Every order number appears exactly 6 times in the source data, on different dates and with different delivery locations, so orders are counted as rows (64,104) and order value uses each row's revenue rather than grouping by order number.
-- **Budgets** exist only for 2017, so budget values are blank for other years.
+- **Budgets** exist only for 2017, so budget values are blank for other years. Actual 2017 revenue is ~4.7x the total budget for every product, which suggests the budgets use a different basis; the notebook therefore compares products relative to each other.
 - **2018** contains only January and February, so it is excluded from month-of-year seasonality charts.
 
 ---
