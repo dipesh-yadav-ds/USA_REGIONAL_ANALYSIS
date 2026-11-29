@@ -133,7 +133,7 @@ KPI cards (Revenue, Profit, Margin, Orders, Revenue per Order), monthly revenue 
 ### 2. Product & Channel Performance
 ![Product & Channel Performance](images/dashboard/02_product_channel_performance.png)
 
-Best-selling and highest-margin products, revenue vs. margin positioning, and revenue, profit and margin by channel. *(Screenshot shows the report filtered to 2014.)*
+Best-selling and highest-margin products, customer positioning by revenue vs. margin, and revenue, profit and margin by channel.
 
 ### 3. Geographic & Customer Insights
 ![Geographic & Customer Insights](images/dashboard/03_geographic_customer_insights.png)
