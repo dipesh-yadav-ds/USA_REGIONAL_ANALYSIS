@@ -6,8 +6,6 @@ __pycache__/
 venv/
 env/
 
-# Raw source data (not distributed)
-data/raw/
 
 # OS / editor
 .DS_Store

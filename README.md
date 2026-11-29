@@ -34,6 +34,7 @@ USA_REGIONAL_ANALYSIS/
 │
 ├── EDA_Regional_Sales_Analysis.ipynb   # Full Python analysis (ingestion → EDA → insights)
 ├── data/
+│   ├── raw/Regional_Sales_Dataset.xlsx # Raw source workbook (6 sheets)
 │   └── Sales_data_EDA_Exported.csv     # Cleaned, analysis-ready dataset (output of the notebook)
 ├── dashboard/
 │   └── USA_Regional_Sales_Report.pbix  # Interactive Power BI report (3 pages)
@@ -66,7 +67,7 @@ Data Ingestion → Data Profiling → Cleaning & Wrangling → Feature Engineeri
 ### Monthly revenue trend
 ![Monthly revenue trend](images/01_monthly_revenue_trend.png)
 
-Monthly revenue mostly stays in the **$23M–$26M** band, with a noticeable dip in early 2017 that is worth investigating.
+Monthly revenue stays in a narrow **$23M–$26.5M** band with mild seasonality: **February** is one of the weakest months every year, while May and August are the strongest overall. The lowest month, February 2017 (≈$21.2M), is worth investigating.
 
 ### Sales by channel & revenue by region
 <p float="left">
@@ -80,12 +81,14 @@ Monthly revenue mostly stays in the **$23M–$26M** band, with a noticeable dip 
 ### Top products by revenue
 ![Top products](images/03_top_products_revenue.png)
 
-**Products 26 and 25** stand out at ~$118M and ~$110M, well ahead of the rest of the top 10.
+**Products 26 and 25** stand out at ~$117M and ~$110M, well ahead of the rest of the top 10.
 
-### Top states by revenue
+### Revenue by state
 ![Top states](images/12_top_states_revenue.png)
 
-**California** leads with ~$230M — more than twice the next state — followed by Illinois, Florida and Texas.
+![Sales by state map](images/16_sales_by_state_map.png)
+
+**California** leads with ~$229M, about twice the next state, followed by Illinois (~$111M), Florida (~$90M) and Texas (~$84M).
 
 ### Customers: top vs. bottom
 ![Top and bottom customers](images/10_top_bottom_customers.png)
@@ -96,7 +99,7 @@ Monthly revenue mostly stays in the **$23M–$26M** band, with a noticeable dip 
   <img src="images/15_correlation_heatmap.png" width="36%" />
 </p>
 
-- Order values are **right-skewed**: most orders are mid-sized, with a long tail of a few very large orders.
+- Order values are **right-skewed**: the median transaction is ~$14K, three quarters are below ~$27K, and a long tail reaches ~$79K.
 - **Unit price** is the main driver of revenue (r ≈ 0.91) and profit (r ≈ 0.79).
 
 More charts (seasonality, margins by channel, unit-price spread, customer segmentation) are in the [`images/`](images) folder and the notebook.
@@ -106,17 +109,17 @@ More charts (seasonality, margins by channel, unit-price spread, customer segmen
 ## 💡 Key Insights
 
 - **Channel concentration:** over half of revenue depends on Wholesale; Export is the smallest channel but has the highest average margin (~37.9 %).
-- **Uniform profitability:** average margins differ by less than 1 percentage point across channels (37.1 %–37.9 %) and sit mostly between 18 % and 60 % with no strong link to unit price.
-- **Product concentration:** two products (26 & 25) clearly lead revenue; a group of bottom performers clusters at $52M–$57M.
-- **Geographic concentration:** California alone generates ~$230M; the Northeast is the weakest region.
-- **Customer concentration:** the top 10 customers each contribute ~$10M–$12.5M, while bottom customers contribute far less.
+- **Uniform profitability:** average margins differ by less than 1 percentage point across channels (37.1 %–37.9 %) and most transactions have margins between 17 % and 58 %, with no strong link to unit price.
+- **Product concentration:** two products (26 & 25) clearly lead revenue at ~$110M+ each, while the rest of the top 10 earn ~$52M–$78M.
+- **Geographic concentration:** California alone generates ~$229M (18.5 % of revenue); the Northeast is the weakest region (16.9 %).
+- **Customer concentration:** the top 10 customers each contribute ~$10M–$12.6M, about 2–3 times the bottom 10 (~$4M–$5M).
 
 ## ✅ Recommendations
 
-1. **Outlier strategy** – Treat bulk-order and promotional transactions separately when calculating averages.
+1. **Outlier strategy** – Review high-price outlier transactions (mainly Products 22, 15, 27, 7 and 2) separately when calculating averages.
 2. **Margin uplift** – Apply pricing levers from top products to mid/low-tier products; reduce costs on underperformers.
 3. **Export growth** – Invest in targeted overseas marketing and distributor partnerships to reduce reliance on Wholesale.
-4. **Seasonal planning** – Plan promotions and inventory around monthly troughs and peaks, and investigate the early-2017 dip.
+4. **Seasonal planning** – Plan promotions and inventory around the February dip and the May and August peaks, and investigate the February 2017 low.
 5. **Regional focus** – Grow order volume in mid-tier states and the Northeast.
 
 ---
@@ -158,7 +161,12 @@ pip install -r requirements.txt
 jupyter notebook EDA_Regional_Sales_Analysis.ipynb
 ```
 
-**About the data:** the notebook reads the original workbook `Regional Sales Summary.xlsx`, which is not included in this repository. To re-run it from scratch, place the workbook at `data/raw/Regional Sales Summary.xlsx` (or run it in Google Colab with the original Drive path). The cleaned output, [`data/Sales_data_EDA_Exported.csv`](data/Sales_data_EDA_Exported.csv), is included so you can explore the results or rebuild the dashboard without the raw file.
+**About the data:** the raw workbook is included at [`data/raw/Regional_Sales_Dataset.xlsx`](data/raw/Regional_Sales_Dataset.xlsx), so the notebook runs end to end from the repository root (in Google Colab it reads the original Google Drive path instead). The cleaned output, [`data/Sales_data_EDA_Exported.csv`](data/Sales_data_EDA_Exported.csv), is the dataset used by the Power BI report.
+
+### 📝 Data notes
+- **Each row is one transaction.** Every order number appears exactly 6 times in the source data, on different dates and with different delivery locations, so orders are counted as rows (64,104) and order value uses each row's revenue rather than grouping by order number.
+- **Budgets** exist only for 2017, so budget values are blank for other years.
+- **2018** contains only January and February, so it is excluded from month-of-year seasonality charts.
 
 ---
 
